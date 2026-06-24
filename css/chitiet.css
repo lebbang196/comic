@@ -1,0 +1,829 @@
+/*
+=================================================================
+  chitiet.css — CSS dành riêng cho trang chi tiết truyện
+=================================================================
+
+  GIẢI THÍCH CÁCH TỔ CHỨC FILE CSS:
+  File này CHỈ chứa style cho trang chi tiết.
+  Những thứ như header, footer, .section, .khungtruyen, .khungtruyenrieng
+  đã có trong style.css rồi — không cần viết lại.
+
+  Màu sắc lấy từ trang chủ:
+    - Tím chính:     rgb(134, 98, 242)
+    - Nền header:    rgb(58, 58, 80)
+    - Nền body:      gradient(rgb(169,168,168), rgb(90,78,121))
+    - Text thường:   rgb(202, 199, 199)  [màu của .khungtruyenrieng]
+    - Text trắng:    white / aliceblue
+
+=================================================================
+*/
+
+/* ================================================================
+   1. BREADCRUMB — Đường dẫn điều hướng
+   Hiện thị: Trang Chủ  ›  Chú Thuật Hồi Chiến
+================================================================ */
+.breadcrumb {
+  /*
+    GIẢI THÍCH display: flex + gap:
+    flex xếp các phần tử con (a, span) nằm ngang thành 1 hàng.
+    gap: 8px tạo khoảng cách giữa chúng.
+    Không cần margin thủ công từng phần tử.
+  */
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  /* Lấy màu và font từ nav trang chủ */
+  font-size: 14px;
+  color: white;
+
+  /*
+    GIẢI THÍCH padding: 10px 6%:
+    - 10px: khoảng cách trên/dưới
+    - 6%: khoảng cách trái/phải (khớp với header padding: 10px 6%)
+    Dùng % để tự động co giãn theo màn hình.
+  */
+  padding: 10px 6%;
+  background: rgba(58, 58, 80, 0.5); /* Nền nhạt, nửa trong suốt */
+  border-bottom: 1px solid rgba(134, 98, 242, 0.3);
+}
+
+.breadcrumb a {
+  color: #93c5fd; /* Màu link hover của trang chủ */
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.breadcrumb a:hover {
+  color: rgb(134, 98, 242);
+}
+
+.breadcrumb span {
+  color: rgba(255, 255, 255, 0.5); /* Dấu › và tên hiện tại */
+}
+
+.breadcrumb-current {
+  color: white !important; /* Tên trang hiện tại sáng hơn */
+  font-weight: 500;
+}
+
+/* ================================================================
+   2. HERO — Layout 2 cột chính
+   Cột trái: ảnh bìa | Cột phải: thông tin
+================================================================ */
+.chitiet-hero {
+  padding-top: 20px; /* Giảm bớt padding-top vì đã có breadcrumb */
+}
+
+.chitiet-container {
+  /*
+    GIẢI THÍCH CSS Grid 2 cột:
+    grid-template-columns: 280px 1fr
+    - Cột 1: cố định 280px (cho ảnh bìa)
+    - Cột 2: 1fr = chiếm hết phần còn lại
+    Dùng grid thay flex vì cần kiểm soát kích thước cột chặt hơn.
+  */
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 35px;
+  align-items: start; /* Căn từ trên xuống, không kéo dài bằng nhau */
+}
+
+/* --------- CỘT TRÁI: Ảnh bìa --------- */
+.chitiet-cover-col {
+  display: flex;
+  flex-direction: column; /* Xếp các phần tử con theo chiều dọc */
+  gap: 15px;
+}
+
+.chitiet-cover {
+  /*
+    GIẢI THÍCH border-radius và box-shadow:
+    - border-radius: 20px → góc bo tròn (khớp với .khungtruyenrieng)
+    - overflow: hidden → ảnh bên trong cũng bị bo góc theo
+    - box-shadow: tạo bóng đổ đẹp (khớp với .khungtruyenrieng)
+  */
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(134, 98, 242, 0.4);
+}
+
+.chitiet-cover img {
+  width: 100%; /* Ảnh chiếm đủ chiều rộng khung */
+  height: 380px;
+  object-fit: cover; /* Cắt ảnh vừa khung, không méo */
+  display: block;
+}
+
+/* Tên khác của truyện */
+.chitiet-alias {
+  background: rgba(255, 255, 255, 0.1); /* Nền nửa trong suốt */
+  border-radius: 12px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.chitiet-alias p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.chitiet-alias strong {
+  color: rgb(134, 98, 242); /* Tím chính để nổi bật */
+}
+
+/* Nhóm nút bấm */
+.chitiet-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/*
+  GIẢI THÍCH cấu trúc CSS nút:
+  Dùng 1 class chung "btn-doc" cho layout/kích thước.
+  Dùng class phụ (btn-doc-primary, btn-doc-secondary, btn-doc-outline)
+  để thay đổi màu sắc riêng.
+  Đây gọi là "modifier pattern" — pattern CSS phổ biến.
+*/
+.btn-doc {
+  display: block; /* Chiếm hết chiều rộng */
+  width: 100%;
+  padding: 13px 20px;
+  border-radius: 40px; /* Khớp với nút trang chủ */
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-family:
+    "Segoe UI", Tahoma, Geneva, Verdana, sans-serif; /* Khớp font body */
+  transition: 0.3s;
+}
+
+.btn-doc-primary {
+  background: rgb(134, 98, 242); /* Tím chính = màu accent trang chủ */
+  color: white;
+}
+
+.btn-doc-primary:hover {
+  background: rgb(110, 75, 210); /* Tối hơn khi hover */
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(134, 98, 242, 0.4);
+}
+
+.btn-doc-secondary {
+  background: rgb(202, 199, 199); /* Màu của khungtruyenrieng trang chủ */
+  color: rgb(58, 58, 80);
+}
+
+.btn-doc-secondary:hover {
+  background: rgb(134, 98, 242);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.btn-doc-outline {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-doc-outline:hover {
+  background: rgba(134, 98, 242, 0.3);
+  border-color: rgb(134, 98, 242);
+}
+
+.btn-doc-outline.dang-theo-doi {
+  background: rgba(134, 98, 242, 0.2);
+  border-color: rgb(134, 98, 242);
+  color: rgb(134, 98, 242);
+}
+
+/* --------- CỘT PHẢI: Thông tin --------- */
+.chitiet-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Tên truyện */
+.chitiet-title {
+  font-size: 36px;
+  font-weight: 900;
+  color: aliceblue; /* Khớp với h1 trang chủ */
+  font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+  line-height: 1.2;
+}
+
+/* Khu vực điểm đánh giá */
+.chitiet-rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/*
+  GIẢI THÍCH sao (star):
+  - Mặc định màu xám (chưa chọn)
+  - Khi có class .active → màu vàng
+  - JS sẽ thêm/bớt class .active dựa trên điểm
+*/
+.stars .star {
+  font-size: 28px;
+  color: rgba(255, 255, 255, 0.3); /* Sao chưa chọn = xám */
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.stars .star.active {
+  color: rgb(250, 204, 21); /* Sao đã chọn = vàng */
+}
+
+.stars .star:hover {
+  color: rgb(250, 204, 21);
+  transform: scale(1.2);
+}
+
+.rating-score {
+  font-size: 22px;
+  font-weight: 700;
+  color: rgb(250, 204, 21);
+}
+
+.rating-count {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* Bảng thông tin */
+.chitiet-table {
+  width: 100%;
+  border-collapse: collapse; /* Xóa khoảng cách mặc định giữa các ô */
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+  overflow: hidden; /* Cho border-radius hoạt động với table */
+}
+
+.chitiet-table tr {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition: 0.2s;
+}
+
+.chitiet-table tr:last-child {
+  border-bottom: none; /* Hàng cuối không có đường kẻ dưới */
+}
+
+.chitiet-table tr:hover {
+  background: rgba(134, 98, 242, 0.1); /* Highlight khi hover */
+}
+
+.table-label {
+  padding: 12px 18px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13.5px;
+  white-space: nowrap; /* Không xuống dòng */
+  width: 130px; /* Cố định chiều rộng cột nhãn */
+}
+
+.table-value {
+  padding: 12px 18px;
+  color: white;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Badge trạng thái "Đang phát hành" */
+.badge-status {
+  color: rgb(74, 222, 128); /* Xanh lá = đang hoạt động */
+  font-weight: 600;
+}
+
+/* Khu vực thể loại */
+.chitiet-genres {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.genre-label {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13.5px;
+  margin-top: 5px;
+  white-space: nowrap;
+}
+
+.genre-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/*
+  GIẢI THÍCH tag thể loại:
+  Thiết kế giống .list div ở trang chủ nhưng nhỏ hơn.
+  Dùng thẻ <a> thay <div> vì click vào sẽ điều hướng.
+*/
+.genre-tags a {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  text-decoration: none;
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.genre-tags a:hover {
+  background: rgb(134, 98, 242); /* Giống .list div:hover trang chủ */
+  border-color: rgb(134, 98, 242);
+}
+
+/* Synopsis (mô tả nội dung) */
+.chitiet-synopsis h3 {
+  color: white;
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.synopsis-text {
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14.5px;
+  line-height: 1.8;
+  transition: 0.4s;
+}
+
+/*
+  GIẢI THÍCH -webkit-line-clamp:
+  Đây là thuộc tính CSS để giới hạn số dòng hiển thị.
+  - display: -webkit-box + -webkit-box-orient: vertical → bắt buộc phải có
+  - overflow: hidden → ẩn phần text vượt quá
+  - -webkit-line-clamp: 3 → chỉ hiện 3 dòng
+  Khi JS xóa class "synopsis-hidden" thì những thuộc tính này không áp dụng nữa
+  → text hiện hết.
+*/
+.synopsis-hidden {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
+
+/* Nút Xem thêm / Thu gọn */
+.btn-synopsis {
+  background: none;
+  border: none;
+  color: rgb(134, 98, 242);
+  font-size: 14px;
+  cursor: pointer;
+  padding: 6px 0;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.btn-synopsis:hover {
+  color: #93c5fd;
+}
+
+/* ================================================================
+   3. DANH SÁCH CHAPTER
+================================================================ */
+.section-header {
+  /*
+    GIẢI THÍCH justify-content: space-between:
+    Đẩy phần tử đầu (h2) sang trái, phần tử cuối (nút sort) sang phải.
+    Đây là trick flex phổ biến để tạo layout 2 bên.
+  */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.section-header h2 {
+  /* Override h2 trong section để không có margin-bottom */
+  margin-bottom: 0;
+  font-size: 30px; /* Nhỏ hơn một chút so với h2 trang chủ (40px) */
+}
+
+/* Nhóm nút sắp xếp */
+.sort-btns {
+  display: flex;
+  gap: 8px;
+}
+
+.sort-btn {
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-size: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.3s;
+}
+
+.sort-btn:hover {
+  background: rgba(134, 98, 242, 0.3);
+  border-color: rgb(134, 98, 242);
+}
+
+/*
+  Nút đang được chọn (active)
+  GIẢI THÍCH: JS sẽ thêm/bớt class "sort-active" giữa 2 nút.
+  Class này làm nút nổi bật hơn để người dùng biết đang ở chế độ nào.
+*/
+.sort-btn.sort-active {
+  background: rgb(134, 98, 242);
+  border-color: rgb(134, 98, 242);
+  color: white;
+  font-weight: 600;
+}
+
+/* Grid chapter — 4 cột */
+.chapter-grid {
+  /*
+    GIẢI THÍCH repeat(4, 1fr):
+    Tạo 4 cột bằng nhau, mỗi cột chiếm 1 phần (fraction) đều nhau.
+    Khác với trang chủ dùng auto-fill/minmax vì ở đây muốn cố định 4 cột.
+  */
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0; /* Không có khoảng cách — dùng border thay thế */
+  background: rgba(58, 58, 80, 0.8);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(134, 98, 242, 0.3);
+
+  /*
+    GIẢI THÍCH max-height + overflow-y: scroll:
+    Giới hạn chiều cao của khung chapter.
+    Khi có nhiều chapter (266 chương) thì cuộn được bên trong.
+    Không làm trang bị dài vô tận.
+  */
+  max-height: 320px;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(134, 98, 242) rgba(255, 255, 255, 0.1);
+}
+
+/* Thanh cuộn cho Chrome */
+.chapter-grid::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chapter-grid::-webkit-scrollbar-thumb {
+  background: rgb(134, 98, 242);
+  border-radius: 3px;
+}
+
+/* Từng ô chapter */
+.chapter-item {
+  padding: 11px 15px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 13.5px;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  transition: 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.chapter-item:hover {
+  background: rgba(134, 98, 242, 0.25);
+  color: white;
+}
+
+/* Chapter mới nhất — tô màu đặc biệt */
+.chapter-item.chapter-moi {
+  color: rgb(134, 98, 242);
+  font-weight: 600;
+}
+
+/* Badge "MỚI" nhỏ bên cạnh chapter */
+.badge-moi {
+  font-size: 10px;
+  background: rgb(134, 98, 242);
+  color: white;
+  padding: 1px 6px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* ================================================================
+   4. BÌNH LUẬN
+================================================================ */
+
+/* Layout 2 cột: form bên trái, danh sách bên phải */
+.chitiet-binh-luan {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 25px;
+  align-items: start;
+  margin-top: 15px;
+}
+
+/* Form gửi bình luận */
+.form-binhluan {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 16px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-binhluan h3 {
+  color: white;
+  font-size: 18px;
+}
+
+/*
+  GIẢI THÍCH style input/textarea:
+  - background: transparent/tối → đồng nhất với nền trang
+  - border: 1px solid rgba... → đường viền mờ
+  - border-radius → góc tròn
+  - outline: none → xóa viền xanh mặc định của browser
+  - :focus → khi click vào ô, đổi màu border → UX tốt hơn
+*/
+.input-binhluan {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(58, 58, 80, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  transition: 0.3s;
+}
+
+.input-binhluan:focus {
+  border-color: rgb(134, 98, 242);
+  background: rgba(58, 58, 80, 1);
+}
+
+.input-binhluan::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.textarea-binhluan {
+  width: 100%;
+  padding: 12px 15px;
+  background: rgba(58, 58, 80, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+  resize: vertical; /* Chỉ cho phép kéo dọc, không kéo ngang */
+  transition: 0.3s;
+}
+
+.textarea-binhluan:focus {
+  border-color: rgb(134, 98, 242);
+}
+
+.textarea-binhluan::placeholder {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Khu vực chọn số sao */
+.star-picker {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+}
+
+.star-pick {
+  font-size: 26px;
+  color: rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.star-pick:hover,
+.star-pick.active {
+  color: rgb(250, 204, 21);
+  transform: scale(1.15);
+}
+
+/* Nút gửi bình luận */
+.btn-gui {
+  padding: 12px 25px;
+  background: rgb(134, 98, 242);
+  color: white;
+  border: none;
+  border-radius: 30px; /* Khớp với nút trang chủ */
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.3s;
+  align-self: flex-start; /* Chỉ rộng bằng nội dung, không chiếm full width */
+}
+
+.btn-gui:hover {
+  background: rgb(110, 75, 210);
+  transform: translateY(-2px);
+}
+
+/* Danh sách bình luận */
+.danh-sach-binhluan {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  /* Không cần max-height ở đây vì muốn hiện hết comment */
+}
+
+/* Từng item bình luận */
+.binh-luan-item {
+  background: rgba(255, 255, 255, 0.07);
+  border-radius: 14px;
+  padding: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  gap: 12px;
+  transition: 0.2s;
+  /*
+    GIẢI THÍCH animation:
+    Khi JS thêm comment mới, nó sẽ có class "comment-fadeIn".
+    CSS định nghĩa animation tương ứng bên dưới.
+  */
+  animation: fadeInDown 0.4s ease;
+}
+
+.binh-luan-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(134, 98, 242, 0.3);
+}
+
+/*
+  GIẢI THÍCH @keyframes:
+  Định nghĩa animation tên "fadeInDown".
+  - from: trạng thái ban đầu (vô hình, dịch lên 15px)
+  - to: trạng thái cuối (hiện ra, vị trí bình thường)
+  Dùng cho comment mới thêm vào để có hiệu ứng đẹp.
+*/
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Avatar chữ cái đầu tên */
+.bl-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%; /* Hình tròn */
+  background: rgb(134, 98, 242);
+  color: white;
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0; /* Không co lại khi text dài */
+}
+
+.bl-noidung {
+  flex: 1; /* Chiếm hết phần còn lại */
+}
+
+/* Dòng meta: tên + sao + thời gian */
+.bl-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.bl-meta strong {
+  color: white;
+  font-size: 14.5px;
+}
+
+.bl-stars {
+  color: rgb(250, 204, 21);
+  font-size: 14px;
+}
+
+.bl-time {
+  color: rgba(255, 255, 255, 0.4);
+  font-size: 12px;
+  margin-left: auto; /* Đẩy sang phải */
+}
+
+.bl-noidung p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* ================================================================
+   5. SECTION "TRUYỆN LIÊN QUAN"
+   Dùng lại class .khungtruyen từ style.css.
+   Chỉ cần thêm animation scroll-in.
+================================================================ */
+.section-hidden {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.8s; /* Khớp với .hidden ở style.css */
+}
+
+.section-show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ================================================================
+   6. RESPONSIVE — Co giãn theo màn hình
+   Theo thứ tự từ màn to → màn nhỏ
+================================================================ */
+
+/* Tablet (≤ 1024px) */
+@media (max-width: 1024px) {
+  .chitiet-container {
+    grid-template-columns: 240px 1fr; /* Ảnh bìa nhỏ lại */
+    gap: 25px;
+  }
+
+  .chitiet-title {
+    font-size: 28px;
+  }
+
+  .chitiet-binh-luan {
+    grid-template-columns: 1fr; /* Bình luận xếp dọc */
+  }
+}
+
+/* Mobile (≤ 768px) */
+@media (max-width: 768px) {
+  /*
+    GIẢI THÍCH grid-template-columns: 1fr trên mobile:
+    Thay vì 2 cột nằm ngang, chuyển thành 1 cột xếp dọc.
+    Ảnh bìa lên trên, thông tin xuống dưới.
+    Đây là pattern "stack on mobile" rất phổ biến.
+  */
+  .chitiet-container {
+    grid-template-columns: 1fr;
+  }
+
+  /* Căn giữa ảnh bìa khi xếp dọc */
+  .chitiet-cover-col {
+    max-width: 280px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  .chitiet-title {
+    font-size: 24px;
+  }
+
+  /* Chapter: từ 4 cột → 2 cột trên mobile */
+  .chapter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Điện thoại nhỏ (≤ 480px) */
+@media (max-width: 480px) {
+  .chitiet-title {
+    font-size: 20px;
+  }
+
+  /* Chapter: từ 2 cột → 1 cột trên điện thoại nhỏ */
+  .chapter-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .chitiet-binh-luan {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chi Tiết Truyện - Comic_Web</title>
+
+    <!--
+      GIẢI THÍCH: Tại sao dùng đường dẫn "../css/" ?
+      - File HTML này nằm trong thư mục "pages/"
+      - File CSS nằm trong thư mục "css/" (cùng cấp với "pages/")
+      - Dấu ".." có nghĩa là "lùi lên 1 cấp thư mục"
+      - Tức là: pages/ → lùi lên → / → vào css/style.css
+      Cấu trúc thư mục:
+        Comic_web/
+          ├── index.html          ← trang chủ
+          ├── css/
+          │   ├── style.css       ← CSS chung (header, footer,...)
+          │   └── chitiet.css     ← CSS riêng cho trang này
+          ├── js/
+          │   ├── index.js        ← JS trang chủ
+          │   └── chitiet.js      ← JS trang chi tiết
+          └── pages/
+              └── trangchitiet.html ← file này
+    -->
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/chitiet.css" />
+  </head>
+
+  <body>
+    <!-- ============================================================
+         HEADER — Copy nguyên từ trang chủ để đồng nhất
+         GIẢI THÍCH: Header dùng position:sticky nên nó "dính" trên
+         cùng khi cuộn trang. Vì đây là file dùng chung nên
+         mình copy y chang để người dùng thấy cùng 1 giao diện.
+    ============================================================ -->
+    <header>
+      <div class="logo">
+        <img src="../img/logo.png" alt="logo" />
+      </div>
+
+      <nav class="menu">
+        <a href="../index.html">TRANG CHỦ</a>
+        <div class="theloai">
+          <a href="....">☰ THỂ LOẠI</a>
+          <div class="theloai_content">
+            <a href="....">Adventure</a>
+            <a href="....">Action</a>
+            <a href="....">Chuyển Sinh</a>
+            <a href="....">Tu Tiên</a>
+            <a href="....">Anime</a>
+            <a href="....">Comedy</a>
+            <a href="....">Cooking</a>
+            <a href="....">Drama</a>
+            <a href="....">Fantasy</a>
+            <a href="....">Horror</a>
+            <a href="....">Live Action</a>
+            <a href="....">Manga</a>
+            <a href="....">Manhua</a>
+            <a href="....">Manhwa</a>
+            <a href="....">Mecha</a>
+            <a href="....">Ngôn Tình</a>
+            <a href="....">Romance</a>
+            <a href="....">Shounen</a>
+            <a href="....">Sports</a>
+            <a href="....">Thiếu Nhi</a>
+            <a href="....">Trinh Thám</a>
+            <a href="....">Truyện Màu</a>
+            <a href="....">Xuyên Không</a>
+            <a href="....">School Life</a>
+          </div>
+        </div>
+        <a href="....">XẾP HẠNG</a>
+        <a href="....">THEO DÕI</a>
+      </nav>
+
+      <div class="search">
+        <input type="text" id="inputsearch" placeholder="Tìm truyện...." />
+      </div>
+
+      <nav>
+        <a href="....">Đăng Nhập</a>
+        <a href="....">Đăng Ký</a>
+      </nav>
+    </header>
+
+    <!-- ============================================================
+         BREADCRUMB — Đường dẫn điều hướng
+         GIẢI THÍCH: Breadcrumb (vụn bánh mì) giúp người dùng biết
+         mình đang ở đâu trong website. Ví dụ:
+         Trang Chủ > Chú Thuật Hồi Chiến
+         Dùng thẻ <nav> vì đây là điều hướng phụ.
+    ============================================================ -->
+    <nav class="breadcrumb section">
+      <a href="../index.html">Trang Chủ</a>
+      <span>›</span>
+      <span class="breadcrumb-current">Chú Thuật Hồi Chiến</span>
+    </nav>
+
+    <!-- ============================================================
+         HERO — Khu vực thông tin chính của truyện
+         GIẢI THÍCH: Đây là phần quan trọng nhất trang.
+         Bên trong có 2 cột:
+           - Cột trái: ảnh bìa + nút hành động
+           - Cột phải: thông tin chi tiết (tên, tác giả, thể loại...)
+         Dùng CSS Grid (2 cột) để chia layout.
+    ============================================================ -->
+    <section class="section chitiet-hero">
+      <div class="chitiet-container">
+        <!-- CỘT TRÁI: Ảnh bìa + nút -->
+        <div class="chitiet-cover-col">
+          <!--
+            GIẢI THÍCH ảnh:
+            - width: 100%  → ảnh tự co giãn theo khung chứa nó
+            - object-fit: cover → ảnh không bị méo khi khung có kích thước cố định
+            - Đây là ảnh từ internet nên dùng URL đầy đủ
+          -->
+          <div class="chitiet-cover">
+            <img
+              src="https://t.ctcdn.com.br/BgnIXmwrGYCtXF919pg8qHMgTfo=/600x600/smart/i975461.jpeg"
+              alt="Bìa truyện Chú Thuật Hồi Chiến"
+            />
+          </div>
+
+          <!-- Tên phụ / Tên khác của truyện -->
+          <div class="chitiet-alias">
+            <p><strong>Tên khác:</strong></p>
+            <p>Jujutsu Kaisen, 呪術廻戦, JJK</p>
+          </div>
+
+          <!-- Nhóm nút hành động chính -->
+          <!--
+            GIẢI THÍCH: Đây là 2 nút quan trọng nhất.
+            Nút "Đọc từ đầu" → chapter 1
+            Nút "Chapter mới nhất" → chapter cuối cùng
+            Dùng class riêng cho mỗi nút để CSS style khác nhau.
+          -->
+          <div class="chitiet-btns">
+            <a href="./trangdoc.html?chapter=1" class="btn-doc btn-doc-primary">
+              ▶ Đọc Từ Đầu
+            </a>
+            <a
+              href="./trangdoc.html?chapter=266"
+              class="btn-doc btn-doc-secondary"
+            >
+              ⚡ Chapter Mới Nhất
+            </a>
+            <button class="btn-doc btn-doc-outline" id="btnTheodoi">
+              🔔 Theo Dõi
+            </button>
+          </div>
+        </div>
+
+        <!-- CỘT PHẢI: Thông tin chi tiết -->
+        <div class="chitiet-info-col">
+          <!-- Tên truyện — H1 vì đây là tiêu đề quan trọng nhất trang -->
+          <h1 class="chitiet-title">Chú Thuật Hồi Chiến</h1>
+
+          <!-- Điểm đánh giá -->
+          <!--
+            GIẢI THÍCH: Dùng span riêng cho từng sao để JS có thể
+            thao tác (thêm/bớt class "active") khi người dùng click.
+            data-value là "thuộc tính tự đặt" — HTML cho phép bạn
+            tự thêm thuộc tính bắt đầu bằng "data-" để lưu dữ liệu.
+          -->
+          <div class="chitiet-rating">
+            <div class="stars" id="starDisplay">
+              <span class="star active" data-value="1">★</span>
+              <span class="star active" data-value="2">★</span>
+              <span class="star active" data-value="3">★</span>
+              <span class="star active" data-value="4">★</span>
+              <span class="star" data-value="5">★</span>
+            </div>
+            <span class="rating-score">4.2</span>
+            <span class="rating-count">(2,847 đánh giá)</span>
+          </div>
+
+          <!-- Bảng thông tin — dùng thẻ table cho dữ liệu dạng cặp key-value -->
+          <!--
+            GIẢI THÍCH tại sao dùng <table>:
+            Thông tin "Tác giả: Gege Akutami" là dữ liệu dạng bảng —
+            có 2 cột: nhãn và giá trị. Table phù hợp hơn dùng div.
+            <tr> = table row (hàng)
+            <td> = table data (ô dữ liệu)
+          -->
+          <table class="chitiet-table">
+            <tr>
+              <td class="table-label">Tác giả</td>
+              <td class="table-value">Akutami Gege</td>
+            </tr>
+            <tr>
+              <td class="table-label">Tình trạng</td>
+              <td class="table-value">
+                <span class="badge-status">⬤ Đang phát hành</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="table-label">Số chapter</td>
+              <td class="table-value">266 chapter</td>
+            </tr>
+            <tr>
+              <td class="table-label">Cập nhật</td>
+              <td class="table-value">20/04/2026</td>
+            </tr>
+            <tr>
+              <td class="table-label">Lượt xem</td>
+              <td class="table-value">7,431,824</td>
+            </tr>
+          </table>
+
+          <!-- Thể loại — dùng thẻ <a> vì click vào sẽ dẫn đến trang lọc -->
+          <div class="chitiet-genres">
+            <span class="genre-label">Thể loại:</span>
+            <div class="genre-tags">
+              <a href="....">Action</a>
+              <a href="....">Fantasy</a>
+              <a href="....">Manga</a>
+              <a href="....">Shounen</a>
+            </div>
+          </div>
+
+          <!-- Mô tả / Synopsis -->
+          <!--
+            GIẢI THÍCH class "synopsis-hidden":
+            Mặc định chỉ hiện 3 dòng đầu (dùng CSS line-clamp).
+            Khi bấm nút "Xem thêm" → JS xóa class này → hiện hết.
+            Đây là pattern phổ biến: CSS ẩn, JS bật/tắt class.
+          -->
+          <div class="chitiet-synopsis">
+            <h3>Nội dung</h3>
+            <p class="synopsis-text synopsis-hidden" id="synopsisText">
+              Yuji Itadori là một học sinh trung học bình thường với sức mạnh
+              thể chất phi thường. Cuộc đời cậu thay đổi hoàn toàn khi cậu vô
+              tình nuốt một ngón tay của Ryomen Sukuna — vị vua nguyền của thế
+              giới chú thuật. Thay vì bị tiêu diệt, Yuji trở thành vật chứa của
+              Sukuna và được nhận vào Trường Kỹ Thuật Chú Thuật Đô Thị Tokyo để
+              trở thành một pháp sư chú thuật. Tại đây, cùng với Megumi
+              Fushiguro và Nobara Kugisaki, Yuji bước vào thế giới nguy hiểm của
+              những lời nguyền và chú thuật, đối mặt với những kẻ thù ngày càng
+              mạnh hơn trong hành trình tìm kiếm tất cả các ngón tay của Sukuna
+              để tiêu diệt chúng mãi mãi.
+            </p>
+            <!--
+              GIẢI THÍCH nút Xem thêm:
+              - id="btnSynopsis" để JS tìm được nút này
+              - onclick gọi hàm toggleSynopsis() trong file chitiet.js
+            -->
+            <button
+              class="btn-synopsis"
+              id="btnSynopsis"
+              onclick="toggleSynopsis()"
+            >
+              ▼ Xem thêm
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         DANH SÁCH CHAPTER
+         GIẢI THÍCH cấu trúc:
+         - Có nút sắp xếp "Mới nhất / Cũ nhất" → JS xử lý
+         - Danh sách chapter trong khung có thể cuộn (overflow-y: scroll)
+         - Grid 4 cột để hiện nhiều chapter trong ít không gian
+    ============================================================ -->
+    <section class="section">
+      <div class="section-header">
+        <h2>📖 Danh Sách Chapter (266)</h2>
+        <!-- Nút sắp xếp -->
+        <div class="sort-btns">
+          <!--
+            GIẢI THÍCH class "sort-active":
+            Nút nào đang được chọn sẽ có class này → CSS tô màu khác.
+            JS sẽ chuyển class này giữa 2 nút khi người dùng click.
+          -->
+          <button
+            class="sort-btn sort-active"
+            id="sortMoi"
+            onclick="sortChapters('desc')"
+          >
+            Mới nhất
+          </button>
+          <button class="sort-btn" id="sortCu" onclick="sortChapters('asc')">
+            Cũ nhất
+          </button>
+        </div>
+      </div>
+
+      <!--
+        GIẢI THÍCH id="chapterGrid":
+        JS sẽ tìm element này và điền các chapter vào đây tự động.
+        Không cần viết tay từng chapter — JS vòng lặp tạo ra.
+      -->
+      <div class="chapter-grid" id="chapterGrid">
+        <!-- JS sẽ tự tạo nội dung ở đây -->
+      </div>
+    </section>
+
+    <!-- ============================================================
+         FORM ĐÁNH GIÁ + BÌNH LUẬN
+    ============================================================ -->
+    <section class="section">
+      <h2>💬 Đánh Giá & Bình Luận</h2>
+
+      <div class="chitiet-binh-luan">
+        <!-- Form gửi bình luận -->
+        <div class="form-binhluan">
+          <h3>Viết bình luận</h3>
+
+          <!-- Input tên -->
+          <input
+            type="text"
+            id="inputTen"
+            class="input-binhluan"
+            placeholder="Tên của bạn (để trống = Ẩn danh)"
+          />
+
+          <!-- Chọn số sao -->
+          <!--
+            GIẢI THÍCH "star picker":
+            Dùng span thay vì radio button vì dễ style hơn.
+            Mỗi span có data-value để biết giá trị sao là bao nhiêu.
+            JS lắng nghe sự kiện click → highlight các sao từ 1 đến vị trí click.
+          -->
+          <div class="star-picker" id="starPicker">
+            <span>Đánh giá của bạn:</span>
+            <span class="star-pick" data-value="1">★</span>
+            <span class="star-pick" data-value="2">★</span>
+            <span class="star-pick" data-value="3">★</span>
+            <span class="star-pick" data-value="4">★</span>
+            <span class="star-pick" data-value="5">★</span>
+          </div>
+
+          <!-- Ô nhập nội dung -->
+          <textarea
+            id="inputNoiDung"
+            class="textarea-binhluan"
+            placeholder="Nhập cảm nhận của bạn về truyện..."
+            rows="4"
+          ></textarea>
+
+          <!-- Nút gửi -->
+          <button class="btn-gui" onclick="guiBinhLuan()">Gửi Bình Luận</button>
+        </div>
+
+        <!-- Danh sách bình luận đã có -->
+        <!--
+          GIẢI THÍCH id="danhSachBinhLuan":
+          JS sẽ thêm bình luận mới vào đầu danh sách này.
+          Dùng insertBefore() để comment mới hiện lên trên cùng.
+        -->
+        <div class="danh-sach-binhluan" id="danhSachBinhLuan">
+          <!-- Bình luận mẫu để trang không trống -->
+          <div class="binh-luan-item">
+            <div class="bl-avatar">HN</div>
+            <div class="bl-noidung">
+              <div class="bl-meta">
+                <strong>Hoàng Nam</strong>
+                <span class="bl-stars">★★★★★</span>
+                <span class="bl-time">2 giờ trước</span>
+              </div>
+              <p>
+                Truyện hay lắm! Phần Shibuya arc đỉnh thật sự, mình đọc không
+                dừng được. Recommend mọi người!
+              </p>
+            </div>
+          </div>
+          <div class="binh-luan-item">
+            <div class="bl-avatar">TL</div>
+            <div class="bl-noidung">
+              <div class="bl-meta">
+                <strong>Trần Linh</strong>
+                <span class="bl-stars">★★★★☆</span>
+                <span class="bl-time">5 giờ trước</span>
+              </div>
+              <p>
+                Artwork đẹp, storyline hấp dẫn. Bản dịch tiếng Việt cũng ổn.
+                Mình đang chờ chapter mới!
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         TRUYỆN LIÊN QUAN
+         GIẢI THÍCH: Dùng lại class "khungtruyen" và "khungtruyenrieng"
+         từ style.css để đồng nhất với phần "Truyện Phổ Biến" ở trang chủ.
+         Đây là lý do tại sao tách CSS chung (style.css) và CSS riêng (chitiet.css).
+    ============================================================ -->
+    <section class="section section-hidden" id="sectionLienQuan">
+      <h2>🔗 Truyện Liên Quan</h2>
+      <div class="khungtruyen">
+        <div class="khungtruyenrieng">
+          <a href="....">
+            <img
+              src="https://phongvu.vn/cong-nghe/wp-content/uploads/2025/08/hinh-nen-thanh-guom-diet-quy-55-576x1024.jpg"
+              alt="Thanh Gươm Diệt Quỷ"
+            />
+            <h3>Thanh Gươm Diệt Quỷ</h3>
+          </a>
+          <span>Drama - Fantasy - Manga - Shounen</span>
+        </div>
+        <div class="khungtruyenrieng">
+          <a href="....">
+            <img
+              src="https://dicasgeeks.com.br/wp-content/uploads/2019/11/capa.jpg"
+              alt="Black Clover"
+            />
+            <h3>Black Clover</h3>
+          </a>
+          <span>Action - Fantasy - Manga - Shounen</span>
+        </div>
+        <div class="khungtruyenrieng">
+          <a href="....">
+            <img
+              src="https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx182300-IYkq5KrkQq1V.jpg"
+              alt="Wistoria"
+            />
+            <h3>Wistoria Bản Hùng Ca</h3>
+          </a>
+          <span>Action - Adventure - Fantasy - Manga</span>
+        </div>
+        <div class="khungtruyenrieng">
+          <a href="....">
+            <img
+              src="https://img10.hotstar.com/image/upload/f_auto,q_auto/sources/r1/cms/prod/9439/1734434359439-i"
+              alt="Iruma"
+            />
+            <h3>Mairimashita! Iruma-kun</h3>
+          </a>
+          <span>Comedy - Fantasy - Manga - Shounen</span>
+        </div>
+        <div class="khungtruyenrieng">
+          <a href="....">
+            <img
+              src="https://sm.ign.com/t/ign_pk/cover/b/blue-lock-/blue-lock-the-movie-episode-nagi_qgvd.600.jpg"
+              alt="Blue Lock"
+            />
+            <h3>Blue Lock</h3>
+          </a>
+          <span>Action - Sport - Manga - Shounen</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nút cuộn lên đầu — dùng lại class từ style.css -->
+    <button class="quaylai" id="quaylai">⬆</button>
+
+    <!-- ============================================================
+         FOOTER — Copy nguyên từ trang chủ để đồng nhất
+    ============================================================ -->
+    <footer>
+      <div class="footer">
+        <div class="footer_content">
+          <h3>Comic_Web</h3>
+          <p>
+            Website đọc truyện tranh trực tuyến với hàng nghìn bộ truyện tranh
+            hấp dẫn và hoàn toàn miễn phí
+          </p>
+        </div>
+        <div class="footer_content">
+          <h3>Hỗ trợ</h3>
+          <a href="../dieukhoan.html">Điều khoản sử dụng</a>
+          <a href="../chinhsach.html">Chính sách bảo mật</a>
+        </div>
+        <div class="footer_content">
+          <h3>Liên hệ</h3>
+          <p>📞 Hotline: 0934 123 456</p>
+          <p>✉ Email: chamsockh@comicweb.com</p>
+          <p>📍 Địa chỉ: Cần Thơ, Việt Nam</p>
+          <div class="social">
+            <a href="...">Facebook</a>
+            <a href="...">Youtube</a>
+            <a href="...">Tiktok</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!--
+      GIẢI THÍCH thứ tự script:
+      - Luôn đặt <script> cuối <body>, sau khi HTML đã tải xong
+      - index.js chứa logic chung (quay lại, scroll...)
+      - chitiet.js chứa logic riêng của trang này
+      - index.js load trước vì chitiet.js có thể cần dùng hàm của nó
+    -->
+    <script src="../js/index.js"></script>
+    <script src="../js/chitiet.js"></script>
+  </body>
+</html>
